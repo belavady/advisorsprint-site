@@ -47,7 +47,9 @@ a.go{margin-top:10px;display:inline-block;font-family:Menlo,monospace;font-size:
 
 /* back: process flow */
 .face.back .n{margin-bottom:4px;}
-.flow{flex:1;display:flex;flex-direction:column;justify-content:center;gap:0;min-height:0;}
+.flow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
+.flow::-webkit-scrollbar{display:none;}
+.flow>*{flex:none;}
 .st{display:flex;align-items:center;gap:10px;opacity:0;}
 .flip.on .st{animation:stepin .6s cubic-bezier(.2,.6,.25,1) forwards;}
 @keyframes stepin{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
@@ -73,6 +75,12 @@ a.go{margin-top:10px;display:inline-block;font-family:Menlo,monospace;font-size:
 .bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:2.4vh 0 2.8vh;flex-wrap:wrap;}
 .bar .t{font-size:13px;color:var(--dim);max-width:56ch;}
 .bar a.btn{font-family:Menlo,monospace;font-size:10.5px;letter-spacing:.14em;color:var(--bg);background:var(--amber);border-radius:6px;padding:12px 24px;text-decoration:none;white-space:nowrap;}
+
+/* laptop band: three columns but a short viewport -- drop the quote block so the flow fits */
+@media(min-width:921px) and (max-height:820px){
+  .artifact{display:none;}
+  .st .tx{font-size:12px;}
+}
 
 @media(max-width:920px){
   .shell{height:auto;min-height:100vh;padding:0 22px;}
