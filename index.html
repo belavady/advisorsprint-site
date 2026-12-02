@@ -1,339 +1,430 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AdvisorSprint</title>
-<meta name="description" content="Three instruments for decisions that can't afford to be wrong."/>
+<meta name="description" content="Test ideas, size up markets and decide where the money goes. One research engine, built on records of what people actually do.">
+<meta property="og:title" content="AdvisorSprint">
+<meta property="og:description" content="Test ideas. Size up markets. Decide where the money goes.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#111c15;--ink:#EFEBE0;--dim:#93A89A;--amber:#D89A44;--teal:#5FB39A;--clay:#C98A6B;--line:rgba(239,235,224,.1);--panel:#152219;}
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:15px/1.6 'Inter',sans-serif;}
-.shell{height:100vh;display:flex;flex-direction:column;max-width:1200px;margin:0 auto;padding:0 40px;}
-nav{flex:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;}
-.logo{font-family:Menlo,monospace;font-size:11px;letter-spacing:.3em;}
-nav .links a{font-family:Menlo,monospace;font-size:10px;letter-spacing:.14em;color:var(--dim);text-decoration:none;margin-left:24px;}
-nav .links a:hover{color:var(--amber);}
-.hero{flex:none;padding:4vh 0 3.4vh;}
-.hero h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,3.4vw,44px);line-height:1.1;letter-spacing:-.01em;}
-.hero h1 em{color:var(--amber);font-style:italic;font-weight:400;}
+:root{--navy:#0f1f4d;--navy2:#172b63;--navy3:#0a1638;--ink:#101a33;--sec:#4a5674;--mut:#6f7b99;--line:#dfe4f0;--bg:#f5f7fc;--blue:#2854d8;--sky:#a9c0ff;--pale:#c5d0f0;--orange:#e8873a;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--white);font-variant-numeric:tabular-nums}
+a{color:inherit}
+.w{max-width:1200px;margin:0 auto;padding:0 40px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
 
-/* ---- flip trio ---- */
-.trio{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
-.flip{perspective:1400px;min-height:0;cursor:pointer;}
-.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform 1.4s cubic-bezier(.45,.02,.15,1);}
+/* nav */
+nav{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20}
+nav .w{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:20px}
+.brand{font-weight:700;letter-spacing:.14em;font-size:14px;color:var(--sky);text-decoration:none}
+.links{display:flex;align-items:center;gap:30px}
+.links a{color:#cdd6f2;text-decoration:none;font-size:14.5px}
+.links a:hover{color:#fff}
+.links a.btn{background:var(--blue);color:#fff;padding:9px 16px;border-radius:6px;font-weight:600}
 
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:2.6vh 24px;display:flex;flex-direction:column;overflow:hidden;}
-.face::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,var(--tint),transparent 60%);animation:breathe 18s ease-in-out infinite;pointer-events:none;}
-@keyframes breathe{0%,100%{opacity:.35;}50%{opacity:1;}}
-.face.front{transform:rotateY(0deg);}
-.face.back{transform:rotateY(180deg);}
-.flip{--acc:var(--amber);--tint:rgba(216,154,68,.13);}
-.flip.sr{--acc:var(--teal);--tint:rgba(95,179,154,.13);}
-.flip.dim{--acc:var(--clay);--tint:rgba(201,138,107,.14);}
-.face{border-top:2px solid var(--acc);}
-.glyph{height:8.4vh;min-height:50px;max-height:78px;display:flex;align-items:flex-start;}
-.glyph svg{height:100%;}
-.n{font-family:Menlo,monospace;font-size:9.5px;letter-spacing:.22em;color:var(--acc);}
-.face h2{margin-top:7px;font-family:'Fraunces',serif;font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.15;}
-.what{margin-top:11px;font-size:13.5px;color:var(--ink);line-height:1.6;}
-.for{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);}
-.fk{font-family:Menlo,monospace;font-size:8.5px;letter-spacing:.22em;color:var(--dim);}
-.fr{margin-top:5px;font-size:12.5px;color:var(--dim);line-height:1.65;}
-a.go{margin-top:10px;display:inline-block;font-family:Menlo,monospace;font-size:9.5px;letter-spacing:.14em;color:var(--acc);text-decoration:none;}
-.hint{position:absolute;top:12px;right:14px;font-family:Menlo,monospace;font-size:8.5px;letter-spacing:.14em;color:var(--dim);opacity:.8;}
-.flip:hover .hint{color:var(--acc);}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:40px 0 64px}
+h1{font-weight:300;font-size:clamp(34px,4.4vw,56px);line-height:1.08;letter-spacing:-.015em;margin:0;max-width:980px;text-wrap:balance}
+.sub{font-size:clamp(17px,1.6vw,21px);color:var(--pale);margin:18px 0 0;max-width:760px;font-weight:300}
+.pick{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+.qs{display:flex;flex-direction:column;gap:8px}
+.q{font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:14px 18px;background:rgba(255,255,255,.03);color:#fff;transition:background .18s,border-color .18s}
+.q:hover{background:rgba(255,255,255,.08)}
+.q[aria-selected="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.q b{display:block;font-size:18px;font-weight:600;line-height:1.25}
+.q span{font-size:13.5px;color:#9fb0e0}
+.q[aria-selected="true"] span{color:var(--blue);font-weight:600}
+.cap{font-size:13.5px}
 
-/* back: process flow */
-.face.back .n{margin-bottom:4px;}
-.flow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:0;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;}
-.flow::-webkit-scrollbar{display:none;}
-.flow>*{flex:none;}
-.st{display:flex;align-items:center;gap:10px;opacity:0;}
-.flip.on .st{animation:stepin .6s cubic-bezier(.2,.6,.25,1) forwards;}
-@keyframes stepin{from{opacity:0;transform:translateY(9px);}to{opacity:1;transform:none;}}
-.st .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--acc);}
-.st .tx{font-size:12.5px;line-height:1.45;color:var(--ink);}
-.st .tx b{color:var(--acc);font-weight:600;}
-.st .tx s{color:var(--dim);text-decoration:none;font-size:11px;}
-.ar{margin:2px 0 2px 3.5px;width:1px;height:1.6vh;min-height:8px;background:linear-gradient(var(--acc),transparent);opacity:0;}
-.flip.on .ar{animation:stepin .5s cubic-bezier(.2,.6,.25,1) forwards;}
-.flip.on .flow>*:nth-child(1){animation-delay:1.25s;}.flip.on .flow>*:nth-child(2){animation-delay:1.45s;}
-.flip.on .flow>*:nth-child(3){animation-delay:1.6s;}.flip.on .flow>*:nth-child(4){animation-delay:1.8s;}
-.flip.on .flow>*:nth-child(5){animation-delay:1.95s;}.flip.on .flow>*:nth-child(6){animation-delay:2.15s;}
-.flip.on .flow>*:nth-child(7){animation-delay:2.3s;}.flip.on .flow>*:nth-child(8){animation-delay:2.5s;}
-.flip.on .flow>*:nth-child(9){animation-delay:2.65s;}.flip.on .flow>*:nth-child(10){animation-delay:2.85s;}
-.face.back .for{border-top:1px solid var(--line);}
-.artifact{margin-top:10px;padding:10px 12px;border-left:2px solid var(--acc);background:rgba(0,0,0,.18);border-radius:0 8px 8px 0;opacity:0;}
-.flip.on .artifact{animation:stepin .7s cubic-bezier(.2,.6,.25,1) forwards 3.1s;}
-.artifact .al{font-family:Menlo,monospace;font-size:8px;letter-spacing:.18em;color:var(--acc);}
-.artifact .ah{margin-top:5px;font-family:'Fraunces',serif;font-size:12.5px;line-height:1.4;font-style:italic;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.artifact .aa{margin-top:5px;font-size:10.5px;color:var(--dim);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.artifact .aa b{color:var(--ink);font-weight:500;}
+/* output cards */
+.out{background:#fff;color:var(--ink);border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 40px rgba(16,26,51,.12);overflow:hidden}
+.hero .out{border:0;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.oh{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:14px 22px;border-bottom:1px solid var(--line);background:#fafbfe}
+.oh b{font-size:14.5px;font-weight:600}.oh span{font-size:12.5px;color:var(--mut);text-align:right}
+.ob{padding:22px}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sec);margin-bottom:14px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:0}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;border-top:1px solid #eef1f8}
+.br:first-of-type{border-top:0}
+.br .l{font-size:14.5px;font-weight:500}
+.bars{display:grid;gap:5px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 46px;gap:8px;align-items:center}
+.tr{height:12px;background:#eef1f8;border-radius:3px;overflow:hidden}
+.tr i{display:block;height:100%;border-radius:3px;width:var(--v);background:var(--c,var(--blue));transform-origin:left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.bar em{font-style:normal;font-size:13.5px;font-weight:600;text-align:right}
+.fn{font-size:12.5px;color:var(--mut);margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.big{border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.big .k{font-size:12.5px;color:var(--mut)}
+.big .v{font-size:40px;font-weight:300;line-height:1.1;margin:4px 0 8px}
+.big p{margin:8px 0 0;font-size:13.5px;color:var(--sec)}
+.sm{margin-top:18px}.sm h4{font-size:13px;font-weight:600;color:var(--sec);margin:0 0 6px}
+.rank{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;align-items:center;padding:4px 0;font-size:13.5px}
+.rng{position:relative;height:54px;margin:22px 0 4px}
+.rng .t{position:absolute;left:0;right:0;top:20px;height:12px;background:#eef1f8;border-radius:6px}
+.rng .b8{position:absolute;top:20px;height:12px;background:#c9d6fb;border-radius:6px;left:12.5%;width:83.1%}
+.rng .b5{position:absolute;top:20px;height:12px;background:var(--blue);border-radius:6px;left:21.9%;width:33.1%}
+.rng .m{position:absolute;top:12px;left:33.75%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;border:4px solid var(--navy)}
+.rng .a{position:absolute;top:8px;left:18%;width:2px;height:36px;background:var(--orange)}
+.ax{position:relative;height:18px;font-size:12px;color:var(--mut)}.ax span{position:absolute;transform:translateX(-50%)}.ax span:first-child{transform:none}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.fact{border:1px solid var(--line);border-radius:8px;padding:12px 14px}.fact .k{font-size:12.5px;color:var(--mut)}.fact .v{font-size:17px;font-weight:600;margin-top:2px}
+.vd{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #eef1f8}
+.vd:first-child{border-top:0;padding-top:0}
+.vd .k{font-size:12.5px;font-weight:600;color:var(--blue);padding-top:3px}
+.vd p{margin:0;font-size:16px;line-height:1.45}
+.vd p.s{font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:20px;padding:3px 11px;color:var(--sec);background:#fafbfe}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.plan{border:1px solid var(--line);border-radius:8px;padding:16px 14px 14px;position:relative;transition:box-shadow .2s,border-color .2s,opacity .2s}
+.plan.rec{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.plan.dim{opacity:.55}
+.flag{position:absolute;top:-10px;left:12px;background:var(--orange);color:#fff;font-size:11.5px;font-weight:600;padding:1px 9px;border-radius:3px;display:none}
+.plan.rec .flag{display:block}
+.plan h4{margin:0;font-size:14px;font-weight:600;line-height:1.3;min-height:36px}
+.plan .v{font-size:28px;font-weight:300;margin:8px 0 2px}
+.plan .u{font-size:12px;color:var(--mut)}
+.plan dl{margin:10px 0 0;display:grid;grid-template-columns:1fr auto;gap:4px 8px;font-size:13px}
+.plan dt{color:var(--sec)}.plan dd{margin:0;font-weight:600;text-align:right}
+.lev{margin-top:18px;border-top:1px solid #eef1f8;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.lev label{font-size:13.5px;color:var(--sec)}
+.lev output{font-size:17px;font-weight:600}
+.lev input{grid-column:1/-1;width:100%;accent-color:var(--blue)}
+.lev p{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--sec);min-height:20px}
 
-.bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:2.4vh 0 2.8vh;flex-wrap:wrap;}
-.bar .t{font-size:13px;color:var(--dim);max-width:56ch;}
-.bar a.btn{font-family:Menlo,monospace;font-size:10.5px;letter-spacing:.14em;color:var(--bg);background:var(--amber);border-radius:6px;padding:12px 24px;text-decoration:none;white-space:nowrap;}
+.num{font-size:14px;font-weight:600;color:var(--blue)}
+h2{font-weight:300;font-size:clamp(28px,3.2vw,40px);line-height:1.12;letter-spacing:-.01em;margin:8px 0 6px;text-wrap:balance}
+.name{font-size:17px;font-weight:600;color:var(--sec)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;color:#8a4a12;background:#fdebd9;border-radius:20px;padding:3px 11px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.feed{display:flex;align-items:center;flex-wrap:wrap}
+.feed span{border:1px solid var(--line);border-radius:20px}
+/* engine */
+.eng{padding:84px 0;scroll-margin-top:64px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.step{border:1px solid var(--line);border-radius:10px;padding:20px}
+.step b{display:block;font-size:17px;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--sec)}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.chk{background:var(--bg);border-radius:10px;padding:22px}
+.chk .v{font-size:44px;font-weight:300;color:var(--blue);line-height:1}
+.chk p{margin:10px 0 0;font-size:15px;color:var(--sec)}
+.by{margin-top:26px;font-size:15px;color:var(--sec)}
 
-/* laptop band: three columns but a short viewport -- drop the quote block so the flow fits */
-@media(min-width:921px) and (max-height:820px){
-  .artifact{display:none;}
-  .st .tx{font-size:12px;}
+/* try */
+.try{background:var(--navy);color:#fff;padding:84px 0;scroll-margin-top:64px}
+.try .lead{color:var(--pale);font-size:19px;font-weight:300;max-width:720px;margin:6px 0 0}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.tc{background:var(--navy2);border-radius:10px;padding:22px}
+.tc b{display:block;font-size:18px;margin-bottom:8px}
+.tc p{margin:0;font-size:15px;color:var(--pale)}
+.call{margin-top:18px;background:#fff;color:var(--ink);border-radius:10px;padding:24px 26px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.call b{display:block;font-size:20px;font-weight:600}
+.call p{margin:4px 0 0;color:var(--sec);font-size:15.5px}
+.call .ad{user-select:all;font-weight:600;color:var(--ink)}
+.go{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:13px 22px;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.go:hover{background:#1f45bd}
+footer{background:var(--navy3);color:#9fb0e0;font-size:13.5px;padding:26px 0}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#cdd6f2;text-decoration:none;margin-right:18px}
+footer a:hover{color:#fff}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.rv .tr i{transform:scaleX(0)}
+.rv.in .tr i{transform:scaleX(1)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.rv .tr i,.tr i{transform:none;transition:none}}
+
+@media(max-width:980px){
+  .w{padding:0 22px}
+  .links a:not(.btn){display:none}
+  .pick{gap:0}
+  .steps{grid-template-columns:1fr 1fr}
+  .checks,.tg{grid-template-columns:1fr}
+  .eng,.try{padding:56px 0}
+  .hero{padding:40px 0 52px}
+}
+@media(max-width:560px){
+  .plans,.two,.facts,.steps{grid-template-columns:1fr}
+  .br{grid-template-columns:1fr;gap:6px}
+  .vd{grid-template-columns:1fr;gap:4px}
+  .rank{grid-template-columns:110px minmax(0,1fr)}
+  .oh{flex-direction:column;gap:2px}.oh span{text-align:left}
+  .plan h4{min-height:0}
 }
 
-@media(max-width:920px){
-  .shell{height:auto;min-height:100vh;padding:0 22px;}
-  .trio{grid-template-columns:1fr;gap:14px;}
-  .hero{padding:24px 0 20px;}
-  .bar{padding:24px 0 40px;}
-  /* No 3D on mobile: faces are normal blocks, card height follows content */
-  .flip{min-height:0;cursor:default;}
-  .card{transform:none !important;transition:none;height:auto;}
-  .face{position:static;transform:none !important;backface-visibility:visible;-webkit-backface-visibility:visible;height:auto;}
-  .face.back{display:none;}
-  .flip.on .face.front{display:none;}
-  .flip.on .face.back{display:flex;}
-  .flip.on .st,.flip.on .ar,.flip.on .artifact{animation-delay:0s !important;}
-  .glyph{height:60px;}
+/* five-question picker: tabs beside one card on desktop, stacked cards on a phone */
+.pick{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.cards{display:grid;min-width:0}
+.card{grid-area:1/1;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden;visibility:hidden;opacity:0;transition:opacity .3s ease;display:flex;flex-direction:column}
+.card.on{visibility:visible;opacity:1}
+.ch{padding:20px 24px 0}
+.ch .name{color:var(--ink);font-size:19px}
+.facts3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:14px 0 0;padding:0 24px 18px}
+.facts3 dt{font-size:12.5px;font-weight:600;color:var(--mut)}
+.facts3 dd{margin:2px 0 0;font-size:14.5px;line-height:1.45}
+.fig{border-top:1px solid var(--line)}
+.fig .oh{background:#fafbfe}
+.card .cap{margin:auto 0 0;padding:12px 24px 16px;color:var(--mut);border-top:1px solid #eef1f8}
+.card .feed{margin:12px 24px 0;gap:6px}
+.card .feed span{font-size:12.5px;padding:3px 10px;border-color:var(--line);color:var(--sec)}
+.card .feed span.ar{color:var(--blue);font-size:16px;border:0;padding:0}
+.card .feed span.to{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.card .tr i{transform:scaleX(0)}
+.card.on .tr i{transform:scaleX(1)}
+.note{font-size:13.5px;color:#9fb0e0;margin:18px 0 0}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card .tr i{transform:none}}
+@media(max-width:980px){
+  .pick{grid-template-columns:minmax(0,1fr)}
+  .qs{display:none}
+  .cards{display:block}
+  .card{visibility:visible;opacity:1;margin-bottom:18px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  .card .tr i{transform:none}
 }
+@media(max-width:560px){.facts3{grid-template-columns:1fr;gap:12px}}
+
+/* phone: the five questions fold, first one open */
+.acc{display:none}
+@media(max-width:980px){
+  .card{scroll-margin-top:76px;margin-bottom:10px}
+  .acc{display:grid;grid-template-columns:minmax(0,1fr) 22px;column-gap:12px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:0;padding:16px 18px;cursor:pointer}
+  .aq{grid-column:1;font-size:19px;font-weight:600;line-height:1.25}
+  .an{grid-column:1;font-size:13.5px;font-weight:600;color:var(--blue);margin-top:3px}
+  .an .tag{font-size:11.5px;padding:1px 8px;margin-left:6px;vertical-align:1px}
+  .at{grid-column:1;font-size:14px;color:var(--sec);margin-top:4px}
+  .av{grid-column:2;grid-row:1/span 3;align-self:center;width:22px;height:22px;position:relative}
+  .av:before,.av:after{content:"";position:absolute;left:4px;right:4px;top:10px;height:2px;background:var(--blue);border-radius:1px;transition:transform .2s}
+  .av:after{transform:rotate(90deg)}
+  .card.open .av:after{transform:rotate(0)}
+  .card.open .at{display:none}
+  .cb{display:none;border-top:1px solid var(--line)}
+  .card.open .cb{display:block}
+  .cb .ch{display:none}
+  .facts3{padding-top:16px;margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){.av:before,.av:after{transition:none}}
 </style>
 </head>
 <body>
-<div class="shell">
 
-<nav>
-  <span class="logo">ADVISORSPRINT</span>
-  <span class="links"><a href="mailto:harsha@advisorsprint.com?subject=Briefing%20request">BRIEFING</a></span>
-</nav>
+<nav><div class="w">
+  <a class="brand" href="#top">ADVISORSPRINT</a>
+  <div class="links"><a href="#top">The five questions</a><a href="#how">How it works</a><a class="btn" href="#try">Schedule a call</a></div>
+</div></nav>
 
-<div class="hero">
-  <h1>Three instruments for decisions<br/>that <em>can’t afford to be wrong.</em></h1>
-</div>
-
-<div class="trio">
-
-  <!-- 01 SI -->
-  <div class="flip si" tabindex="0" role="button" aria-label="Strategic Intelligence — click to see how it works">
-    <div class="card">
-      <div class="face front">
-        <span class="hint">HOW IT WORKS ⟲</span>
-        <div class="glyph">
-          <svg viewBox="0 0 130 74" xmlns="http://www.w3.org/2000/svg">
-            <rect x="2" y="6" width="52" height="5" rx="2" fill="#EFEBE0" opacity=".85"/>
-            <rect x="2" y="16" width="40" height="5" rx="2" fill="#EFEBE0" opacity=".5"/>
-            <rect x="2" y="60" width="34" height="10" rx="3" fill="none" stroke="#D89A44"/>
-            <rect x="72" y="5" width="2.5" height="30" fill="#D89A44"/>
-            <rect x="81" y="7" width="44" height="4.5" rx="2" fill="#EFEBE0" opacity=".9"/>
-            <rect x="81" y="16" width="36" height="4.5" rx="2" fill="#EFEBE0" opacity=".6"/>
-            <rect x="81" y="25" width="28" height="4" rx="2" fill="#D89A44" opacity=".8"/>
-            <rect x="81" y="44" width="40" height="4.5" rx="2" fill="#EFEBE0" opacity=".55"/>
-            <rect x="81" y="53" width="32" height="4" rx="2" fill="#93A89A" opacity=".5"/>
-            <rect x="81" y="66" width="40" height="4.5" rx="2" fill="#EFEBE0" opacity=".55"/>
-          </svg>
+<header class="hero" id="top"><div class="w">
+  <h1>Test ideas. Size up markets. Decide where the money goes.</h1>
+  <p class="sub">One research engine, built on records of what people actually do. Results in days.</p>
+  <div class="pick">
+    <div class="qs" role="tablist" aria-label="The five questions">
+      <button class="q" role="tab" id="t1" aria-selected="true" aria-controls="c1"><b>What would this audience say?</b><span>Survey panels</span></button>
+      <button class="q" role="tab" id="t2" aria-selected="false" aria-controls="c2"><b>What would change their choice?</b><span>Decision-Influence Maps</span></button>
+      <button class="q" role="tab" id="t3" aria-selected="false" aria-controls="c3"><b>How fast will this be taken up?</b><span>Adoption Outlook</span></button>
+      <button class="q" role="tab" id="t4" aria-selected="false" aria-controls="c4"><b>What is happening in this market?</b><span>Strategic intelligence reports</span></button>
+      <button class="q" role="tab" id="t5" aria-selected="false" aria-controls="c5"><b>Where should we put the money?</b><span>Decision brief</span></button>
+    </div>
+    <div class="cards">
+      <article class="card on open" id="c1" role="tabpanel" aria-labelledby="t1">
+        <button class="acc" type="button" aria-expanded="true" aria-controls="b1"><span class="aq">What would this audience say?</span><span class="an">Survey panels</span><span class="at">Answers by group, with the reasons behind them.</span><span class="av" aria-hidden="true"></span></button>
+        <div class="cb" id="b1">
+        <header class="ch"><div class="name">Survey panels</div></header>
+        <dl class="facts3"><div><dt>You send</dt><dd>Who you want to hear from, and what you want to ask.</dd></div><div><dt>You get back</dt><dd>Answers by group, the reasons behind them, and a confidence grade for each.</dd></div><div><dt>Takes</dt><dd>About five days.</dd></div></dl>
+        <div class="fig">
+          <div class="oh"><b>If a cath lab could add one thing this year</b><span>Modelled panel · 400 stent operators</span></div>
+          <div class="ob">
+        <div class="leg"><span><i style="background:var(--blue)"></i>Use imaging often</span><span><i style="background:var(--sky)"></i>Rarely or never</span></div>
+        <div class="br"><div class="l">Physiology from the angiogram</div><div class="bars">
+          <div class="bar"><div class="tr"><i style="--v:42%"></i></div><em>42%</em></div>
+          <div class="bar"><div class="tr"><i style="--v:46%;--c:var(--sky)"></i></div><em>46%</em></div></div></div>
+        <div class="br"><div class="l">Automatic image alignment</div><div class="bars">
+          <div class="bar"><div class="tr"><i style="--v:33%"></i></div><em>33%</em></div>
+          <div class="bar"><div class="tr"><i style="--v:16%;--c:var(--sky)"></i></div><em>16%</em></div></div></div>
+        <div class="br"><div class="l">CT map on the angiogram</div><div class="bars">
+          <div class="bar"><div class="tr"><i style="--v:10%"></i></div><em>10%</em></div>
+          <div class="bar"><div class="tr"><i style="--v:12%;--c:var(--sky)"></i></div><em>12%</em></div></div></div>
+        <div class="br"><div class="l">None of these</div><div class="bars">
+          <div class="bar"><div class="tr"><i style="--v:15%"></i></div><em>15%</em></div>
+          <div class="bar"><div class="tr"><i style="--v:26%;--c:var(--sky)"></i></div><em>26%</em></div></div></div>
+        <div class="fn">One option leads in both groups. The second choice depends on how the operator already works.</div>
+      </div>
         </div>
-        <div class="n">01</div>
-        <h2>Strategic Intelligence</h2>
-        <div class="what">Fourteen AI agents orchestrated like a consulting engagement team — forward-looking analysis of your brand and category that ends in decisions, not dashboards.</div>
-        <div class="for">
-          <div class="fk">FOR</div>
-          <div class="fr">Founders &amp; CEOs · Strategy and insights analysts · Consultants</div>
-          <a class="go" href="http://advisorsprint-api.onrender.com/sprint/nike-inc-2026-09-08-75yx" target="_blank" rel="noopener">ASK IT A QUESTION →</a>
+        <p class="cap">A modelled panel of heart specialists, drawn from records of 1.25 million US doctors.</p>
+        </div>
+      </article>
+      <article class="card" id="c2" role="tabpanel" aria-labelledby="t2">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b2"><span class="aq">What would change their choice?</span><span class="an">Decision-Influence Maps</span><span class="at">How far each change moves the choice.</span><span class="av" aria-hidden="true"></span></button>
+        <div class="cb" id="b2">
+        <header class="ch"><div class="name">Decision-Influence Maps</div></header>
+        <dl class="facts3"><div><dt>You send</dt><dd>Two versions of a price, message, feature or name.</dd></div><div><dt>You get back</dt><dd>How far each change moves the choice, including the changes that move nothing.</dd></div><div><dt>Takes</dt><dd>About two days on a panel already built.</dd></div></dl>
+        <div class="fig">
+          <div class="oh"><b>Two identical hospitals, only the name changed</b><span>Share choosing the retired name</span></div>
+          <div class="ob">
+        <div class="two">
+          <div class="big"><div class="k">Region A</div><div class="v" style="color:var(--blue)">49.5%</div><div class="tr"><i style="--v:49.5%"></i></div><p>A coin flip. The new name has taken over.</p></div>
+          <div class="big"><div class="k">Region B</div><div class="v" style="color:var(--orange)">87.5%</div><div class="tr"><i style="--v:87.5%;--c:var(--orange)"></i></div><p>Four years on, the old name still decides.</p></div>
+        </div>
+        <div class="sm"><h4>What carries the choice of hospital</h4>
+          <div class="rank"><span>Physician</span><div class="tr"><i style="--v:78%;--c:var(--navy)"></i></div></div>
+          <div class="rank"><span>Insurance network</span><div class="tr"><i style="--v:62%;--c:var(--navy)"></i></div></div>
+          <div class="rank"><span>Distance and wait</span><div class="tr"><i style="--v:44%;--c:#8a97bd"></i></div></div>
+          <div class="rank"><span>The name</span><div class="tr"><i style="--v:14%;--c:#8a97bd"></i></div></div>
+        </div>
+        <div class="fn">400 modelled respondents per region. Relative weights are shown on an illustrative scale.</div>
+      </div>
+        </div>
+        <p class="cap">The name is a tiebreaker, not a driver, except where it still decides everything.</p>
+        </div>
+      </article>
+      <article class="card" id="c3" role="tabpanel" aria-labelledby="t3">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b3"><span class="aq">How fast will this be taken up?</span><span class="an">Adoption Outlook <span class="tag">US healthcare · by engagement</span></span><span class="at">Where it stands, and the range it is likely to reach.</span><span class="av" aria-hidden="true"></span></button>
+        <div class="cb" id="b3">
+        <header class="ch"><div class="name">Adoption Outlook <span class="tag">US healthcare · by engagement</span></div></header>
+        <dl class="facts3"><div><dt>You send</dt><dd>A procedure, device or drug.</dd></div><div><dt>You get back</dt><dd>Where it stands today, the range it is likely to reach and by when, and what would change that.</dd></div><div><dt>Starts with</dt><dd>A scoping call.</dd></div></dl>
+        <div class="fig">
+          <div class="oh"><b>Medicare patients on a new eye-care drug, 2027</b><span>Launched 2023</span></div>
+          <div class="ob">
+        <div class="big" style="border:0;padding:0"><div class="k">Central outlook</div><div class="v">About 108,000</div></div>
+        <div class="rng" aria-hidden="true"><div class="t"></div><div class="b8"></div><div class="b5"></div><div class="a"></div><div class="m"></div></div>
+        <div class="ax"><span style="left:0">0</span><span style="left:31.25%">100k</span><span style="left:62.5%">200k</span><span style="left:93.75%">300k</span></div>
+        <div class="leg" style="margin:14px 0 0"><span><i style="background:var(--blue)"></i>Half of past launches: 70k to 176k</span><span><i style="background:#c9d6fb"></i>Eight in ten: 40k to 306k</span><span><i style="background:var(--orange)"></i>2024 actual: 57,602</span></div>
+        <div class="facts">
+          <div class="fact"><div class="k">Passes 100,000 patients by 2027?</div><div class="v">56%, a toss-up</div></div>
+          <div class="fact"><div class="k">Shrinks below its 2024 level?</div><div class="v">20%, unlikely</div></div>
         </div>
       </div>
-      <div class="face back">
-        <span class="hint">⟲ BACK</span>
-        <div class="n">01 · HOW IT WORKS</div>
-        <div class="flow">
-          <div class="st"><span class="dot"></span><span class="tx"><b>14-agent orchestration</b> <s>— role-briefed specialists, each grounded in live market data</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Every number reconciled</b> <s>— a canonical fact table catches conflicts before anything is claimed</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>One accountable view</b> <s>— trade-offs weighed, adjudicated, signed — not fourteen opinions</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Forward-looking, decision-first</b> <s>— ranked moves with deadlines, not a rear-view dashboard; evidence one click deep</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Deep Dive</b> <s>— commission a dedicated agent team for the complex questions your report provokes</s></span></div>
         </div>
-        <div class="artifact">
-          <div class="al">FROM THE LIVE NIKE REPORT · SEPT 2026</div>
-          <div class="ah">"Nike is re-entering the same wholesale doors as Adidas, Puma and New Balance in the same two quarters — pricing power will not survive the collision."</div>
-          <div class="aa"><b>If you do one thing:</b> Resolve Converse — fix, harvest or divest — at FY27 Q2 earnings to free capital for the running-specialty counter-attack.</div>
+        <p class="cap">Set against 204 past drug launches in Medicare, with the range those launches actually landed in.</p>
         </div>
-        <div class="for"><a class="go" href="http://advisorsprint-api.onrender.com/sprint/nike-inc-2026-09-08-75yx" target="_blank" rel="noopener">ASK IT A QUESTION →</a></div>
+      </article>
+      <article class="card" id="c4" role="tabpanel" aria-labelledby="t4">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b4"><span class="aq">What is happening in this market?</span><span class="an">Strategic intelligence reports</span><span class="at">A sourced report with dated forecasts.</span><span class="av" aria-hidden="true"></span></button>
+        <div class="cb" id="b4">
+        <header class="ch"><div class="name">Strategic intelligence reports</div></header>
+        <dl class="facts3"><div><dt>You send</dt><dd>The market or company, and the decision behind the question.</dd></div><div><dt>You get back</dt><dd>A sourced report on competitors, regulation, technology and customers, with dated forecasts and the gaps in the evidence marked.</dd></div><div><dt>Takes</dt><dd>About a week.</dd></div></dl>
+        <div class="fig">
+          <div class="oh"><b>The verdict page</b><span>From a report on Nike, September 2026</span></div>
+          <div class="ob">
+        <div class="vd"><div class="k">The situation</div><p>Nike is re-entering the same wholesale doors as Adidas, Puma and New Balance in the same two quarters. Pricing power will not survive the collision.</p></div>
+        <div class="vd"><div class="k">The move</div><p class="s">Resolve Converse (fix, harvest or divest) at FY27 Q2 earnings, to free capital for the running-specialty counter-attack.</p></div>
+        <div class="chips"><span class="chip">Every finding linked to its source</span><span class="chip">Evidence graded</span><span class="chip">Forecasts dated</span><span class="chip">Gaps marked</span></div>
       </div>
+        </div>
+        <p class="cap">Specialist research agents each cover one part of the market, then challenge each other's findings.</p>
+        </div>
+      </article>
+      <article class="card" id="c5" role="tabpanel" aria-labelledby="t5">
+        <button class="acc" type="button" aria-expanded="false" aria-controls="b5"><span class="aq">Where should we put the money?</span><span class="an">Decision brief <span class="tag">By engagement</span></span><span class="at">Plans, capital, returns and our recommendation.</span><span class="av" aria-hidden="true"></span></button>
+        <div class="cb" id="b5">
+        <header class="ch"><div class="name">Decision brief <span class="tag">By engagement</span></div></header>
+        <div class="feed"><span>Survey panels</span><span>Decision-Influence Maps</span><span>Adoption Outlook</span><span>Strategic intelligence</span><span class="ar" aria-hidden="true">→</span><span class="to">Decision brief</span></div>
+        <dl class="facts3"><div><dt>You send</dt><dd>The decision, the target and the constraints.</dd></div><div><dt>You get back</dt><dd>Plans with the capital each needs and what each returns, our recommendation, and assumptions you can change yourself.</dd></div><div><dt>Draws on</dt><dd>The other four. This is where they meet.</dd></div></dl>
+        <div class="fig">
+          <div class="oh"><b>From $2.0B to $3.0B by 2030: three plans</b><span>Revenue in 2030, middle estimate</span></div>
+          <div class="ob">
+          <div class="plans">
+            <div class="plan" data-p="A"><div class="flag">We recommend</div><h4>A. Follow the lab</h4><div class="v">$2.56B</div><div class="u">in 2030</div><dl><dt>Capital</dt><dd>$0.35B</dd><dt>Chance of $3.0B</dt><dd>None</dd></dl></div>
+            <div class="plan rec" data-p="B"><div class="flag">We recommend</div><h4>B. A, plus three software purchases</h4><div class="v">$2.69B</div><div class="u">in 2030</div><dl><dt>Capital</dt><dd>$1.75B</dd><dt>Chance of $3.0B</dt><dd>None</dd></dl></div>
+            <div class="plan" data-p="C"><div class="flag">We recommend</div><h4>C. A, plus the leader in CT analysis</h4><div class="v">$3.16B</div><div class="u">in 2030</div><dl><dt>Capital</dt><dd>$6.7B</dd><dt>Chance of $3.0B</dt><dd>4 in 10</dd></dl></div>
+          </div>
+          <div class="lev">
+            <label for="capL">Capital available</label><output for="capL" data-o>$1.75B</output>
+            <input id="capL" data-l type="range" min="0" max="8000" step="50" value="1750">
+            <p data-m>We recommend starting with Plan B and deciding on Plan C in 2028.</p>
+          </div>
+        </div>
+        </div>
+        <p class="cap">Built for a hypothetical imaging business from public records. Move the lever: the recommendation follows the capital.</p>
+        </div>
+      </article>
     </div>
   </div>
+  <p class="note">Five questions, one engine. Every figure shown is from real work.</p>
+</div></header>
 
-  <!-- 02 SR -->
-  <div class="flip sr" tabindex="0" role="button" aria-label="Synthetic Research — click to see how it works">
-    <div class="card">
-      <div class="face front">
-        <span class="hint">HOW IT WORKS ⟲</span>
-        <div class="glyph">
-          <svg viewBox="0 0 130 74" xmlns="http://www.w3.org/2000/svg">
-            <g fill="#93A89A" opacity=".4">
-              <circle cx="8" cy="10" r="2.6"/><circle cx="28" cy="10" r="2.6"/><circle cx="48" cy="10" r="2.6"/><circle cx="68" cy="10" r="2.6"/><circle cx="88" cy="10" r="2.6"/><circle cx="108" cy="10" r="2.6"/><circle cx="126" cy="10" r="2.6"/>
-              <circle cx="8" cy="30" r="2.6"/><circle cx="48" cy="30" r="2.6"/><circle cx="88" cy="30" r="2.6"/><circle cx="126" cy="30" r="2.6"/>
-              <circle cx="28" cy="50" r="2.6"/><circle cx="68" cy="50" r="2.6"/><circle cx="108" cy="50" r="2.6"/>
-              <circle cx="8" cy="68" r="2.6"/><circle cx="48" cy="68" r="2.6"/><circle cx="88" cy="68" r="2.6"/><circle cx="126" cy="68" r="2.6"/>
-            </g>
-            <g fill="#5FB39A">
-              <circle cx="28" cy="30" r="3.6"/><circle cx="68" cy="30" r="3.6"/><circle cx="108" cy="30" r="3.6"/>
-              <circle cx="8" cy="50" r="3.6"/><circle cx="48" cy="50" r="3.6"/><circle cx="88" cy="50" r="3.6"/><circle cx="126" cy="50" r="3.6"/>
-              <circle cx="28" cy="68" r="3.6"/><circle cx="68" cy="68" r="3.6"/><circle cx="108" cy="68" r="3.6"/>
-            </g>
-          </svg>
-        </div>
-        <div class="n">02</div>
-        <h2>Synthetic Research</h2>
-        <div class="what">Positioning, pricing, and concept studies run on synthetic consumer panels sampled from real population data — results in days, not months.</div>
-        <div class="for">
-          <div class="fk">FOR</div>
-          <div class="fr">CMOs &amp; brand teams · Insights leaders · Agencies</div>
-          <a class="go" href="how-a-study-works.html">HOW A STUDY WORKS →</a>
-        </div>
-      </div>
-      <div class="face back">
-        <span class="hint">⟲ BACK</span>
-        <div class="n">02 · HOW IT WORKS</div>
-        <div class="flow">
-          <div class="st"><span class="dot"></span><span class="tx"><b>Sampled, not invented</b> <s>— panels drawn from census microdata, never prompted stereotypes</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Real population structure</b> <s>— attitudes stay correlated the way people actually are</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Calibrated before trusted</b> <s>— tested on known answers first; misses disclosed</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Bias-managed by design</b> <s>— randomized forced trade-offs, fictional-brand control arms</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Every claim labeled</b> <s>— sampled, calibrated, or modeled; replicated on a second model</s></span></div>
-        </div>
-        <div class="for"><a class="go" href="how-a-study-works.html">HOW A STUDY WORKS →</a></div>
-      </div>
-    </div>
+<main>
+
+<section class="eng" id="how"><div class="w">
+  <div class="num rv">How it works</div>
+  <h2 class="rv">Records first. Judgement second. Then we check.</h2>
+  <div class="steps rv">
+    <div class="step"><b>Start from records</b><p>Public physician records, Census data and company filings. What people did, not what they say.</p></div>
+    <div class="step"><b>Build the panel</b><p>Each modelled profile stands for traits shared by at least five real people.</p></div>
+    <div class="step"><b>Add what is known</b><p>Published surveys inform how a panel is likely to answer.</p></div>
+    <div class="step"><b>Set the rules for AI</b><p>Sources supply the facts. AI is used for judgement calls, such as how someone might respond.</p></div>
   </div>
-
-  <!-- 03 DIM -->
-  <div class="flip dim" tabindex="0" role="button" aria-label="Decision Influence Maps — click to see how it works">
-    <div class="card">
-      <div class="face front">
-        <span class="hint">HOW IT WORKS ⟲</span>
-        <div class="glyph">
-          <svg viewBox="0 0 130 74" xmlns="http://www.w3.org/2000/svg">
-            <g stroke="#93A89A" stroke-opacity=".35" stroke-width="1">
-              <line x1="65" y1="37" x2="18" y2="12"/><line x1="65" y1="37" x2="22" y2="60"/>
-              <line x1="65" y1="37" x2="106" y2="10"/><line x1="65" y1="37" x2="112" y2="56"/>
-              <line x1="18" y1="12" x2="106" y2="10"/><line x1="22" y1="60" x2="112" y2="56"/>
-            </g>
-            <line x1="65" y1="37" x2="65" y2="70" stroke="#C98A6B" stroke-width="1.6"/>
-            <circle cx="18" cy="12" r="6" fill="#152219" stroke="#93A89A"/>
-            <circle cx="22" cy="60" r="6" fill="#152219" stroke="#93A89A"/>
-            <circle cx="106" cy="10" r="6" fill="#152219" stroke="#93A89A"/>
-            <circle cx="112" cy="56" r="6" fill="#152219" stroke="#93A89A"/>
-            <circle cx="65" cy="70" r="4.5" fill="#152219" stroke="#93A89A"/>
-            <circle cx="65" cy="37" r="9" fill="#C98A6B"/>
-          </svg>
-        </div>
-        <div class="n">03</div>
-        <h2>Decision Influence Maps</h2>
-        <div class="what">A map of who and what actually decides — the load-bearing voices, real barriers, and veto points in any buying or brand decision.</div>
-        <div class="for">
-          <div class="fk">FOR</div>
-          <div class="fr">Brand leaders · Commercial teams selling to committees · Diligence teams</div>
-          <a class="go" href="case-study-dim-healthcare.html">SEE A CASE STUDY →</a>
-        </div>
-      </div>
-      <div class="face back">
-        <span class="hint">⟲ BACK</span>
-        <div class="n">03 · HOW IT WORKS</div>
-        <div class="flow">
-          <div class="st"><span class="dot"></span><span class="tx"><b>One decision, mapped</b> <s>— the real choice, its options, the committee that makes it</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Every seat modeled</b> <s>— decider, budget-holder, expert, veto — grounded in population data</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Structured deliberation</b> <s>— position → objection → convergence (patent-pending)</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Influence, quantified</b> <s>— decision weights, veto seats, narrative break points</s></span></div>
-          <div class="ar"></div>
-          <div class="st"><span class="dot"></span><span class="tx"><b>Levers, ranked</b> <s>— what flips the outcome, by segment</s></span></div>
-        </div>
-        <div class="for"><a class="go" href="case-study-dim-healthcare.html">SEE A CASE STUDY →</a></div>
-      </div>
-    </div>
+  <div class="checks rv">
+    <div class="chk"><div class="v">0.88</div><p>Score for identifying practising physicians in later records. 0.5 is chance; 1.0 is perfect.</p></div>
+    <div class="chk"><div class="v">20,633</div><p>Physicians ranked by likely adoption of a new procedure, then checked against later billing records.</p></div>
+    <div class="chk"><div class="v">4 of 4</div><p>Primary winners called before polls closed. We overstated the margins, and say so.</p></div>
   </div>
+  <p class="by rv">Built by Harsha Belavady, who ran a consumer business and led a 500-person team.</p>
+</div></section>
 
-</div>
+<section class="try" id="try"><div class="w">
+  <h2 class="rv">Try it on one real question</h2>
+  <p class="lead rv">Start small. Pick a question where you already know the answer, and see how we do.</p>
+  <div class="tg rv">
+    <div class="tc"><b>Check a survey result</b><p>Give us a question you have already asked. We send our answer first, then compare.</p></div>
+    <div class="tc"><b>Test a choice</b><p>Give us two versions of a message, price or feature. See how the same audience responds to each.</p></div>
+    <div class="tc"><b>Try a short brief</b><p>Bring one market question. Get a short recommendation with sources and what could change our view.</p></div>
+  </div>
+  <div class="call rv">
+    <div><b>Bring one decision to a 30-minute call</b><p>We will agree what to test and what a useful result would look like. Write to <span class="ad">harsha@advisorsprint.com</span></p></div>
+    <a class="go" href="mailto:harsha@advisorsprint.com?subject=A%2030-minute%20call&body=The%20decision%20we%20are%20facing%3A%0A%0AWho%20we%20would%20want%20to%20hear%20from%3A%0A%0AGood%20times%20for%20a%20call%3A%0A">Schedule a call</a>
+  </div>
+</div></section>
 
-<div class="bar">
-  <div class="t">Accuracy validated against real-world outcomes. Client engagements confidential — NDA by default.</div>
-  <a class="btn" href="mailto:harsha@advisorsprint.com?subject=Briefing%20request">REQUEST A BRIEFING</a>
-</div>
+</main>
 
-</div>
+<footer><div class="w">
+  <span>AdvisorSprint · Grand Rapids, Michigan · Client work is confidential by default</span>
+  <span><a href="how-a-study-works.html">How a study works</a><a href="case-study-dim-healthcare.html">Hospital case study</a></span>
+</div></footer>
 
 <script>
 (function(){
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.flip'));
-  var manual = new Set();
-  var hoverPause = false;
-  var TURN_MS = 1400;
-  var MOBILE = window.matchMedia && window.matchMedia('(max-width:920px)').matches;
-
-  cards.forEach(function(el){
-    el._angle = 0;
-    var card = el.querySelector('.card');
-    el._show = function(back){
-      if (MOBILE) {                                   // no 3D on mobile: swap faces directly
-        el.classList.toggle('on', back);
-        return;
-      }
-      var isBack = (el._angle / 180) % 2 === 1;
-      if (back === isBack) return;
-      el._angle += 180;                              // always forward -- one continuous direction
-      card.style.transform = 'rotateY(' + el._angle + 'deg)';
-      if (back) { el.classList.add('on'); }
-      else { setTimeout(function(){ el.classList.remove('on'); }, TURN_MS/2); }
-    };
-    function mobIsBack(){ return el.classList.contains('on'); }
-    function isBack(){ return MOBILE ? el.classList.contains('on') : (el._angle / 180) % 2 === 1; }
-    el.addEventListener('click', function(e){
-      if(e.target.closest('a')) return;
-      manual.add(el); el._show(!isBack());
-    });
-    el.addEventListener('keydown', function(e){
-      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); manual.add(el); el._show(!isBack()); }
-    });
-    el.addEventListener('mouseenter', function(){ hoverPause = true; });
-    el.addEventListener('mouseleave', function(){ hoverPause = false; });
+  var tabs=[].slice.call(document.querySelectorAll('.q')),cards=[].slice.call(document.querySelectorAll('.card')),cur=0,timer=null;
+  function pick(i){cur=i;tabs.forEach(function(t,k){t.setAttribute('aria-selected',k===i?'true':'false');});cards.forEach(function(c,k){c.classList.toggle('on',k===i);});}
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i);});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d)return;e.preventDefault();var n=(i+d+tabs.length)%tabs.length;tabs[n].focus();pick(n);});
   });
-
-  if (MOBILE) return;                               // mobile: tap-to-expand only, no ambient tour
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  var i = 0;
-  var BACK_MS = 13500, GAP_MS = 3200, START_MS = 2800;
-  function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
-  function paused(){ return hoverPause || document.hidden; }
-  function whenClear(){
-    return new Promise(function(r){
-      (function check(){ paused() ? setTimeout(check, 500) : r(); })();
-    });
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!still&&window.matchMedia('(min-width: 981px)').matches){
+    timer=setInterval(function(){pick((cur+1)%tabs.length);},6000);
+    var pk=document.querySelector('.pick');
+    ['pointerdown','keydown','focusin'].forEach(function(ev){pk.addEventListener(ev,stop);});
   }
-  async function tour(){
-    await wait(START_MS);
-    for(;;){
-      var el = cards[i % cards.length]; i++;
-      if (manual.has(el)) { await wait(400); continue; }
-      await whenClear();
-      if (manual.has(el)) continue;
-      el._show(true);
-      await wait(BACK_MS);
-      await whenClear();
-      if (!manual.has(el)) el._show(false);
-      await wait(GAP_MS);
-    }
+  var accs=[].slice.call(document.querySelectorAll('.acc'));
+  accs.forEach(function(a,i){a.addEventListener('click',function(){
+    var was=cards[i].classList.contains('open');
+    cards.forEach(function(c,k){var on=(k===i)&&!was;c.classList.toggle('open',on);accs[k].setAttribute('aria-expanded',on?'true':'false');});
+    if(!was)cards[i].scrollIntoView({block:'start',behavior:still?'auto':'smooth'});
+  });});
+  var l=document.querySelector('[data-l]');
+  if(l){
+    var o=document.querySelector('[data-o]'),m=document.querySelector('[data-m]'),ps=document.querySelectorAll('.plan');
+    var set=function(){
+      var c=+l.value,rec=c>=1750?'B':c>=350?'A':'';
+      o.textContent='$'+(c/1000).toFixed(2)+'B';
+      ps.forEach(function(p){var k=p.getAttribute('data-p');p.classList.toggle('rec',k===rec);p.classList.toggle('dim',(k==='A'&&c<350)||(k==='B'&&c<1750));});
+      m.textContent=c>=6700?'Plan C is within reach. We would still start with Plan B and decide on Plan C in 2028.':rec==='B'?'We recommend starting with Plan B and deciding on Plan C in 2028.':rec==='A'?'Below $1.75B we recommend Plan A, and Plan B as capital allows.':'Plan A needs about $0.35B of capital.';
+    };
+    l.addEventListener('input',set);set();
   }
-  tour();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
+  }else{document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});}
 })();
 </script>
 </body>
